@@ -1,0 +1,358 @@
+/* NoticeNest - Vibrant Multi-Color Campus UI */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --nn-bg-light: #f4f6fb;
+    --nn-surface: #ffffff;
+    --nn-indigo: #4f46e5;
+    --nn-violet: #7c3aed;
+    --nn-teal: #0d9488;
+    --nn-amber: #f59e0b;
+    --nn-coral: #f43f5e;
+    --nn-sky: #0284c7;
+    --nn-navy: #0f172a;
+    --nn-muted: #64748b;
+    --nn-border: #e2e8f0;
+    --nn-shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.05);
+    --nn-shadow-md: 0 14px 30px -8px rgba(79, 70, 229, 0.16), 0 6px 14px -6px rgba(15, 23, 42, 0.06);
+    --nn-gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #0284c7 100%);
+    --nn-gradient-teal: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
+    --nn-gradient-amber: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    --nn-gradient-coral: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+    --nn-gradient-sidebar: linear-gradient(180deg, #1e1b4b 0%, #312e81 60%, #1e293b 100%);
+}
+
+body.bg-light-custom {
+    background-color: var(--nn-bg-light);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.06) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.06) 0px, transparent 45%),
+        radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 45%);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--nn-navy);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Primary & Multi-Color Gradients */
+.bg-primary,
+.btn-primary {
+    background: var(--nn-gradient-primary) !important;
+    border-color: var(--nn-indigo) !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #0369a1 100%) !important;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32);
+    transform: translateY(-1px);
+}
+
+.text-primary {
+    color: var(--nn-indigo) !important;
+}
+
+.btn-outline-primary {
+    color: var(--nn-indigo) !important;
+    border-color: var(--nn-indigo) !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--nn-gradient-primary) !important;
+    color: #ffffff !important;
+}
+
+/* Navbar Polish */
+.navbar.bg-primary {
+    background: var(--nn-gradient-primary) !important;
+    box-shadow: 0 6px 24px rgba(79, 70, 229, 0.24) !important;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+/* Attractive NoticeNest Brand Header */
+.nn-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+    border-radius: 0.85rem;
+    transition: transform 0.2s ease;
+}
+
+.nn-brand-logo:hover {
+    transform: translateY(-1px);
+}
+
+.nn-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 55%, #ec4899 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 14px rgba(249, 115, 22, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+}
+
+.nn-brand-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: #ffffff;
+}
+
+.nn-brand-accent {
+    color: #fde047;
+}
+
+.nn-brand-sub {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 2px;
+}
+
+/* Hero & Welcome Banners */
+.nn-hero-banner {
+    background: var(--nn-gradient-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.nn-hero-banner::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0) 70%);
+    bottom: -110px;
+    left: -60px;
+    pointer-events: none;
+}
+
+.nn-hero-banner::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(16, 185, 129, 0) 70%);
+    top: -120px;
+    right: -60px;
+    pointer-events: none;
+}
+
+/* Register Split Panel Gradient */
+.nn-register-panel {
+    background: linear-gradient(145deg, #0d9488 0%, #4f46e5 55%, #7c3aed 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.nn-register-panel::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, transparent 70%);
+    bottom: -80px;
+    right: -60px;
+    pointer-events: none;
+}
+
+/* Cards */
+.card {
+    box-shadow: var(--nn-shadow-sm) !important;
+    border: 1px solid rgba(226, 232, 240, 0.85) !important;
+}
+
+.card.bg-primary {
+    border: none !important;
+    box-shadow: 0 14px 32px rgba(79, 70, 229, 0.25) !important;
+}
+
+/* Rich Dark-Indigo Admin Sidebar */
+.admin-sidebar {
+    width: 265px;
+    min-width: 265px;
+    background: var(--nn-gradient-sidebar) !important;
+    border-right: none !important;
+    color: #e2e8f0;
+}
+
+.admin-sidebar .border-bottom,
+.admin-sidebar .border-top {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.admin-sidebar .text-dark {
+    color: #ffffff !important;
+}
+
+.admin-sidebar .text-muted {
+    color: #a5b4fc !important;
+}
+
+.sidebar-section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: #818cf8;
+    text-transform: uppercase;
+    padding: 0 0.9rem;
+    margin-bottom: 0.45rem;
+}
+
+.sidebar-link {
+    color: #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 0.7rem 0.95rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    transition: all 0.18s ease;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, #06b6d4 0%, #4f46e5 100%);
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px rgba(6, 182, 212, 0.3);
+}
+
+.admin-sidebar .bg-light {
+    background-color: rgba(15, 23, 42, 0.35) !important;
+}
+
+/* Icon & Avatar Containers */
+.icon-box {
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e0e7ff 0%, #ccfbf1 100%);
+    color: var(--nn-indigo);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.18);
+}
+
+/* Colorful Stat Card Accents */
+.stat-accent-indigo { border-top: 4px solid #4f46e5 !important; }
+.stat-accent-teal   { border-top: 4px solid #0d9488 !important; }
+.stat-accent-coral  { border-top: 4px solid #f43f5e !important; }
+.stat-accent-amber  { border-top: 4px solid #f59e0b !important; }
+
+/* Subtle Card Hover Effect */
+.hover-card {
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--nn-shadow-md) !important;
+}
+
+.stat-filter-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-filter-card.active-stat {
+    outline: 2px solid var(--nn-indigo);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.18) !important;
+}
+
+/* Multi-Color Category Badges */
+.badge-cat-1 { background-color: #ede9fe; color: #6d28d9; } /* Examination - Violet */
+.badge-cat-2 { background-color: #ffe4e6; color: #be123c; } /* Events - Rose */
+.badge-cat-3 { background-color: #fef3c7; color: #b45309; } /* Holidays - Amber */
+.badge-cat-4 { background-color: #e0f2fe; color: #0369a1; } /* Admissions - Sky */
+.badge-cat-5 { background-color: #d1fae5; color: #047857; } /* Results - Emerald */
+.badge-cat-6 { background-color: #e0e7ff; color: #4338ca; } /* General - Indigo */
+.badge-cat-7 { background-color: #cffafe; color: #0e7490; } /* CSE Dept - Cyan */
+.badge-cat-8 { background-color: #fae8ff; color: #a21caf; } /* IT Dept - Fuchsia */
+.badge-cat-9 { background-color: #ffedd5; color: #c2410c; } /* ECE Dept - Orange */
+.badge-cat-10 { background-color: #f1f5f9; color: #334155; } /* Mechanical Dept - Slate */
+.badge-cat-11 { background-color: #ecfccb; color: #3f6212; } /* Civil Dept - Lime */
+.badge-cat-12 { background-color: #fce7f3; color: #be185d; } /* MBA Dept - Pink */
+
+/* Modern Table Styling */
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--nn-muted);
+    background-color: #f8fafc !important;
+    border-bottom: 1px solid var(--nn-border);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.table tbody td {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-color: #f1f5f9;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f5f3ff;
+}
+
+/* Form Controls */
+.form-control,
+.form-select {
+    border-color: #cbd5e1;
+    border-radius: 0.65rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--nn-indigo);
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.16);
+}
+
+/* Notice Details Typography */
+.notice-body {
+    font-size: 1.03rem;
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 991.98px) {
+    .admin-main {
+        width: 100%;
+    }
+}

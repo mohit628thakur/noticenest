@@ -1,0 +1,16 @@
+databases:
+  - name: noticenest-db
+    plan: free
+    databaseName: notice_board
+    user: noticenest_user
+
+services:
+  - type: web
+    name: noticenest
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: noticenest-db
+          property: connectionString
