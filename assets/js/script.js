@@ -421,13 +421,18 @@ $(function () {
     });
 
     // ---------------------------------------------------------
-    // Admin Add / Edit Notice: Upload Loader Overlay
+    // Admin Add / Edit Notice: 2-Second Upload Loader Overlay
     // ---------------------------------------------------------
-    $('.notice-upload-form').on('submit', function () {
+    $('.notice-upload-form').on('submit', function (e) {
         const form = this;
+        if (form.dataset.loaderDone === '1') {
+            return true;
+        }
         if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
             return true;
         }
+
+        e.preventDefault();
         const loadingText = $(form).data('loading-text') || 'Uploading Notice...';
         const $submitBtn = $(form).find('button[type="submit"]');
         $submitBtn.prop('disabled', true).html(
@@ -435,7 +440,12 @@ $(function () {
         );
         $('#uploadLoaderTitle').text(loadingText);
         $('#uploadLoaderOverlay').removeClass('d-none');
-        return true;
+
+        setTimeout(function () {
+            form.dataset.loaderDone = '1';
+            form.submit();
+        }, 2000);
+        return false;
     });
 
     // ---------------------------------------------------------
