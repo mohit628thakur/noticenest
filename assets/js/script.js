@@ -188,18 +188,39 @@ $(function () {
     }
 
     // ---------------------------------------------------------
-    // Admin Manage Notices: AJAX Delete
+    // Admin Manage Notices & Dashboard: In-Page Delete Modal + AJAX Delete
     // ---------------------------------------------------------
+    let pendingDelete = null;
+
     $(document).on('click', '.btn-delete-notice', function () {
         const $btn = $(this);
-        const noticeId = $btn.data('id');
-        const noticeTitle = $btn.data('title');
-        const csrfToken = $btn.data('csrf');
+        pendingDelete = {
+            $btn: $btn,
+            id: $btn.data('id'),
+            title: $btn.data('title'),
+            csrf: $btn.data('csrf')
+        };
 
-        if (!confirm(`Are you sure you want to delete "${noticeTitle}"?`)) {
+        $('#confirmDeleteHeading').text('Delete Notice?');
+        $('#confirmDeleteName').text('"' + pendingDelete.title + '"');
+        $('#confirmDeleteActionBtn').prop('disabled', false).html('<i class="bi bi-trash me-1"></i> Yes, Delete');
+
+        const modalEl = document.getElementById('confirmDeleteModal');
+        if (modalEl) {
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+    });
+
+    $('#confirmDeleteActionBtn').on('click', function () {
+        if (!pendingDelete) {
             return;
         }
 
+        const { $btn, id: noticeId, csrf: csrfToken } = pendingDelete;
+        const $confirmBtn = $(this);
+        const modalEl = document.getElementById('confirmDeleteModal');
+
+        $confirmBtn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Deleting...');
         $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
 
         $.ajax({
@@ -212,10 +233,13 @@ $(function () {
             }
         })
             .done(function (response) {
+                if (modalEl) {
+                    bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+                }
                 if (response && response.success) {
                     $(`#notice-row-${noticeId}`).fadeOut(250, function () {
                         $(this).remove();
-                        if ($('#manageNoticesTable tbody tr').length === 0) {
+                        if ($('#manageNoticesTable tbody tr').length === 0 && $('#manageNoticesTable').length) {
                             location.reload();
                         }
                     });
@@ -226,11 +250,17 @@ $(function () {
                 }
             })
             .fail(function (xhr) {
+                if (modalEl) {
+                    bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+                }
                 const msg = xhr.responseJSON && xhr.responseJSON.message
                     ? xhr.responseJSON.message
                     : 'Error deleting notice. Please try again.';
                 showAlert('#ajaxAlertContainer', 'danger', msg);
                 $btn.prop('disabled', false).html('<i class="bi bi-trash"></i> Delete');
+            })
+            .always(function () {
+                pendingDelete = null;
             });
     });
 
