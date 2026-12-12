@@ -10,6 +10,7 @@
 | **Course** | Database Management Systems (DBMS) |
 | **Student Team** | Mohit Thakur (0827CS241155) and Mayank Singh Thakur (0827CS241148) |
 | **Platform** | MariaDB 11.4 / MySQL, Core PHP 8.3 (PDO), HTML5, CSS3, Bootstrap 5, jQuery & AJAX |
+| **Live Link** | https://noticenest-z00p.onrender.com |
 
 ---
 

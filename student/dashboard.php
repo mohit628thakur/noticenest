@@ -114,7 +114,7 @@ $latestNotices = array_slice($activeNotices, 0, 3);
         <div class="row g-3">
             <?php foreach ($latestNotices as $latest): ?>
                 <div class="col-md-4">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-primary border-4 hover-card">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-primary border-4 hover-card nn-note-card">
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start gap-2 mb-2 flex-wrap">
                                 <div class="d-flex gap-1 flex-wrap">
@@ -263,7 +263,7 @@ $latestNotices = array_slice($activeNotices, 0, 3);
     <?php else: ?>
         <?php foreach ($activeNotices as $notice): ?>
             <div class="col-md-6 col-lg-4">
-                <div class="card border-0 shadow-sm rounded-4 h-100 hover-card">
+                <div class="card border-0 shadow-sm rounded-4 h-100 hover-card nn-note-card">
                     <div class="card-body d-flex flex-column p-4">
                         <div class="d-flex justify-content-between align-items-center mb-2 gap-1 flex-wrap">
                             <div class="d-flex gap-1 flex-wrap">

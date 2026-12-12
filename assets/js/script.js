@@ -76,7 +76,7 @@ $(function () {
 
                 cardsHtml += `
                     <div class="col-md-6 col-lg-4">
-                        <div class="card border-0 shadow-sm rounded-4 h-100 hover-card">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 hover-card nn-note-card">
                             <div class="card-body d-flex flex-column p-4">
                                 <div class="d-flex justify-content-between align-items-center mb-2 gap-1 flex-wrap">
                                     <div class="d-flex gap-1 flex-wrap">

@@ -25,7 +25,7 @@ $categoryCount = (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColu
     <title>NoticeNest - Online Notice Board Management System</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="/noticenest/assets/css/style.css" rel="stylesheet">
+    <link href="/noticenest/assets/css/style.css?v=5" rel="stylesheet">
 </head>
 <body class="bg-light-custom d-flex flex-column min-vh-100">
 
@@ -127,7 +127,7 @@ $categoryCount = (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColu
                 </div>
                 <div class="row g-4">
                     <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-card">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-card nn-note-card">
                             <div class="card-body">
                                 <div class="icon-box bg-primary-subtle text-primary rounded-3 mb-3">
                                     <i class="bi bi-search fs-4"></i>
@@ -140,7 +140,7 @@ $categoryCount = (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColu
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-card stat-accent-teal">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-card stat-accent-teal nn-note-card">
                             <div class="card-body">
                                 <div class="icon-box bg-success-subtle text-success rounded-3 mb-3">
                                     <i class="bi bi-file-earmark-pdf fs-4"></i>
@@ -153,7 +153,7 @@ $categoryCount = (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColu
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-card stat-accent-amber">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-card stat-accent-amber nn-note-card">
                             <div class="card-body">
                                 <div class="icon-box bg-warning-subtle text-warning rounded-3 mb-3">
                                     <i class="bi bi-calendar-check fs-4"></i>
@@ -177,5 +177,6 @@ $categoryCount = (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColu
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/noticenest/assets/js/effects.js?v=5"></script>
 </body>
 </html>

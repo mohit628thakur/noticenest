@@ -1,8 +1,8 @@
-/* NoticeNest - Vibrant Multi-Color Campus UI */
+/* NoticeNest - Next-Level Digital Notice Board & Stationery UI */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --nn-bg-light: #f4f6fb;
+    --nn-bg-light: #f3f5fc;
     --nn-surface: #ffffff;
     --nn-indigo: #4f46e5;
     --nn-violet: #7c3aed;
@@ -13,37 +13,136 @@
     --nn-navy: #0f172a;
     --nn-muted: #64748b;
     --nn-border: #e2e8f0;
-    --nn-shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.05);
-    --nn-shadow-md: 0 14px 30px -8px rgba(79, 70, 229, 0.16), 0 6px 14px -6px rgba(15, 23, 42, 0.06);
-    --nn-gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #0284c7 100%);
+    --nn-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+    --nn-shadow-md: 0 20px 38px -12px rgba(79, 70, 229, 0.22), 0 8px 18px -8px rgba(15, 23, 42, 0.08);
+    --nn-gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #0284c7 100%);
     --nn-gradient-teal: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
     --nn-gradient-amber: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
     --nn-gradient-coral: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
-    --nn-gradient-sidebar: linear-gradient(180deg, #1e1b4b 0%, #312e81 60%, #1e293b 100%);
+    --nn-gradient-sidebar: linear-gradient(180deg, #18144a 0%, #2e2a78 58%, #0f172a 100%);
 }
 
+/* Dotted Notebook Paper Background + Ambient Campus Glows */
 body.bg-light-custom {
     background-color: var(--nn-bg-light);
     background-image:
-        radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.06) 0px, transparent 45%),
-        radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.06) 0px, transparent 45%),
-        radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 45%);
+        radial-gradient(rgba(79, 70, 229, 0.14) 1px, transparent 1px),
+        radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.11) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.11) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.09) 0px, transparent 52%);
+    background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--nn-navy);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
 
-/* Primary & Multi-Color Gradients */
+/* Subtle Page-Glide Entrance */
+@keyframes pageGlideUp {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes floatStationery {
+    0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+    50%      { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 6deg)); }
+}
+
+@keyframes shimmerSweep {
+    0%   { transform: translateX(-120%) skewX(-20deg); }
+    100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+@keyframes inkRippleExpand {
+    0%   { transform: translate(-50%, -50%) scale(0); opacity: 0.7; }
+    100% { transform: translate(-50%, -50%) scale(3.6); opacity: 0; }
+}
+
+@keyframes inkParticlePop {
+    0%   { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(0.6) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--tr)); }
+}
+
+@keyframes pinBob {
+    0%, 100% { transform: translateY(0) rotate(-18deg); }
+    50%      { transform: translateY(-2px) rotate(-12deg); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 6px 16px rgba(249, 115, 22, 0.42), inset 0 1px 1px rgba(255,255,255,0.45); }
+    50%      { box-shadow: 0 8px 24px rgba(236, 72, 153, 0.55), inset 0 1px 1px rgba(255,255,255,0.55); }
+}
+
+/* Top Interactive Scroll Progress Pen-Line */
+#nnReadingProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed, #06b6d4, #10b981);
+    z-index: 9999;
+    transition: width 0.08s linear;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.55);
+}
+
+/* Click Ink Ripple & Floating Stationery Particles */
+.nn-ink-ripple {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2.5px solid var(--ripple-color, #4f46e5);
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 9998;
+    animation: inkRippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nn-click-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    font-size: 13px;
+    line-height: 1;
+    animation: inkParticlePop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Primary & Shimmer Buttons */
 .bg-primary,
 .btn-primary {
     background: var(--nn-gradient-primary) !important;
     border-color: var(--nn-indigo) !important;
 }
 
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, background 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.95) !important;
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+}
+
+.btn-primary:hover::after {
+    animation: shimmerSweep 0.75s ease forwards;
+}
+
 .btn-primary:hover {
-    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #0369a1 100%) !important;
-    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32);
-    transform: translateY(-1px);
+    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 52%, #0369a1 100%) !important;
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.38);
+    transform: translateY(-2px);
 }
 
 .text-primary {
@@ -58,14 +157,17 @@ body.bg-light-custom {
 .btn-outline-primary:hover {
     background: var(--nn-gradient-primary) !important;
     color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
 }
 
 /* Navbar Polish */
 .navbar.bg-primary {
     background: var(--nn-gradient-primary) !important;
-    box-shadow: 0 6px 24px rgba(79, 70, 229, 0.24) !important;
+    box-shadow: 0 8px 28px rgba(79, 70, 229, 0.28) !important;
     padding-top: 0.7rem;
     padding-bottom: 0.7rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* Attractive NoticeNest Brand Header */
@@ -74,31 +176,31 @@ body.bg-light-custom {
     align-items: center;
     gap: 0.7rem;
     text-decoration: none;
-    padding: 0.25rem 0.5rem 0.25rem 0.25rem;
-    border-radius: 0.85rem;
-    transition: transform 0.2s ease;
+    padding: 0.25rem 0.55rem 0.25rem 0.25rem;
+    border-radius: 0.9rem;
+    transition: transform 0.22s ease;
 }
 
 .nn-brand-logo:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px) scale(1.02);
 }
 
 .nn-brand-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
     background: linear-gradient(135deg, #f59e0b 0%, #f97316 55%, #ec4899 100%);
     color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
-    box-shadow: 0 6px 14px rgba(249, 115, 22, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    font-size: 1.18rem;
+    animation: glowPulse 3.2s ease-in-out infinite;
     flex-shrink: 0;
 }
 
 .nn-brand-title {
-    font-size: 1.3rem;
+    font-size: 1.32rem;
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.05;
@@ -107,19 +209,20 @@ body.bg-light-custom {
 
 .nn-brand-accent {
     color: #fde047;
+    text-shadow: 0 0 12px rgba(253, 224, 71, 0.4);
 }
 
 .nn-brand-sub {
     display: block;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.82);
     margin-top: 2px;
 }
 
-/* Hero & Welcome Banners */
+/* Hero & Welcome Banners + Floating Stationery Icons */
 .nn-hero-banner {
     background: var(--nn-gradient-primary);
     position: relative;
@@ -129,11 +232,11 @@ body.bg-light-custom {
 .nn-hero-banner::before {
     content: "";
     position: absolute;
-    width: 280px;
-    height: 280px;
+    width: 300px;
+    height: 300px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0) 70%);
-    bottom: -110px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.34) 0%, rgba(245, 158, 11, 0) 70%);
+    bottom: -120px;
     left: -60px;
     pointer-events: none;
 }
@@ -141,13 +244,35 @@ body.bg-light-custom {
 .nn-hero-banner::after {
     content: "";
     position: absolute;
-    width: 340px;
-    height: 340px;
+    width: 360px;
+    height: 360px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(16, 185, 129, 0) 70%);
-    top: -120px;
-    right: -60px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.32) 0%, rgba(16, 185, 129, 0) 70%);
+    top: -130px;
+    right: -70px;
     pointer-events: none;
+}
+
+.nn-floating-notes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.nn-floating-note {
+    position: absolute;
+    opacity: 0.085;
+    color: var(--nn-indigo);
+    font-size: 2.2rem;
+    animation: floatStationery var(--dur, 7s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+main, nav, footer, .d-flex.min-vh-100 {
+    position: relative;
+    z-index: 1;
 }
 
 /* Register Split Panel Gradient */
@@ -163,21 +288,50 @@ body.bg-light-custom {
     width: 260px;
     height: 260px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.32) 0%, transparent 70%);
     bottom: -80px;
     right: -60px;
     pointer-events: none;
 }
 
-/* Cards */
+/* Cards — Tactile Glass-Paper Effect */
 .card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
     box-shadow: var(--nn-shadow-sm) !important;
-    border: 1px solid rgba(226, 232, 240, 0.85) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    animation: pageGlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .card.bg-primary {
     border: none !important;
-    box-shadow: 0 14px 32px rgba(79, 70, 229, 0.25) !important;
+    box-shadow: 0 16px 36px rgba(79, 70, 229, 0.28) !important;
+}
+
+/* Pinned Note Card Effect (Corner Pin + Subtle 3D Tilt Ready) */
+.nn-note-card {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    background-image: linear-gradient(to bottom, transparent 96%, rgba(79, 70, 229, 0.04) 96%);
+    background-size: 100% 28px;
+}
+
+.nn-note-card::before {
+    content: "📌";
+    position: absolute;
+    top: -10px;
+    right: 14px;
+    font-size: 1.15rem;
+    filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.22));
+    transform: rotate(-16deg);
+    transition: transform 0.25s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.nn-note-card:hover::before {
+    animation: pinBob 0.7s ease-in-out infinite;
 }
 
 /* Rich Dark-Indigo Admin Sidebar */
@@ -187,11 +341,12 @@ body.bg-light-custom {
     background: var(--nn-gradient-sidebar) !important;
     border-right: none !important;
     color: #e2e8f0;
+    box-shadow: 6px 0 28px rgba(15, 23, 42, 0.14) !important;
 }
 
 .admin-sidebar .border-bottom,
 .admin-sidebar .border-top {
-    border-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
 }
 
 .admin-sidebar .text-dark {
@@ -204,7 +359,7 @@ body.bg-light-custom {
 
 .sidebar-section-label {
     font-size: 0.7rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
     font-weight: 700;
     color: #818cf8;
     text-transform: uppercase;
@@ -214,29 +369,29 @@ body.bg-light-custom {
 
 .sidebar-link {
     color: #cbd5e1;
-    border-radius: 0.75rem;
-    padding: 0.7rem 0.95rem;
+    border-radius: 0.8rem;
+    padding: 0.72rem 0.95rem;
     font-weight: 600;
     font-size: 0.92rem;
     display: flex;
     align-items: center;
-    transition: all 0.18s ease;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .sidebar-link:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.12);
     color: #ffffff;
-    transform: translateX(4px);
+    transform: translateX(5px);
 }
 
 .sidebar-link.active {
     background: linear-gradient(135deg, #06b6d4 0%, #4f46e5 100%);
     color: #ffffff !important;
-    box-shadow: 0 8px 18px rgba(6, 182, 212, 0.3);
+    box-shadow: 0 8px 20px rgba(6, 182, 212, 0.36);
 }
 
 .admin-sidebar .bg-light {
-    background-color: rgba(15, 23, 42, 0.35) !important;
+    background-color: rgba(15, 23, 42, 0.38) !important;
 }
 
 /* Icon & Avatar Containers */
@@ -247,6 +402,11 @@ body.bg-light-custom {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hover-card:hover .icon-box {
+    transform: scale(1.1) rotate(-5deg);
 }
 
 .avatar-circle {
@@ -262,7 +422,7 @@ body.bg-light-custom {
     justify-content: center;
     flex-shrink: 0;
     border: 2px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.18);
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.2);
 }
 
 /* Colorful Stat Card Accents */
@@ -273,43 +433,44 @@ body.bg-light-custom {
 
 /* Subtle Card Hover Effect */
 .hover-card {
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .hover-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     box-shadow: var(--nn-shadow-md) !important;
+    border-color: rgba(124, 58, 237, 0.35) !important;
 }
 
 .stat-filter-card {
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .stat-filter-card.active-stat {
-    outline: 2px solid var(--nn-indigo);
-    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.18) !important;
+    outline: 2.5px solid var(--nn-indigo);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.22) !important;
 }
 
 /* Multi-Color Category Badges */
-.badge-cat-1 { background-color: #ede9fe; color: #6d28d9; } /* Examination - Violet */
-.badge-cat-2 { background-color: #ffe4e6; color: #be123c; } /* Events - Rose */
-.badge-cat-3 { background-color: #fef3c7; color: #b45309; } /* Holidays - Amber */
-.badge-cat-4 { background-color: #e0f2fe; color: #0369a1; } /* Admissions - Sky */
-.badge-cat-5 { background-color: #d1fae5; color: #047857; } /* Results - Emerald */
-.badge-cat-6 { background-color: #e0e7ff; color: #4338ca; } /* General - Indigo */
-.badge-cat-7 { background-color: #cffafe; color: #0e7490; } /* CSE Dept - Cyan */
-.badge-cat-8 { background-color: #fae8ff; color: #a21caf; } /* IT Dept - Fuchsia */
-.badge-cat-9 { background-color: #ffedd5; color: #c2410c; } /* ECE Dept - Orange */
-.badge-cat-10 { background-color: #f1f5f9; color: #334155; } /* Mechanical Dept - Slate */
-.badge-cat-11 { background-color: #ecfccb; color: #3f6212; } /* Civil Dept - Lime */
-.badge-cat-12 { background-color: #fce7f3; color: #be185d; } /* MBA Dept - Pink */
+.badge-cat-1 { background-color: #ede9fe; color: #6d28d9; }
+.badge-cat-2 { background-color: #ffe4e6; color: #be123c; }
+.badge-cat-3 { background-color: #fef3c7; color: #b45309; }
+.badge-cat-4 { background-color: #e0f2fe; color: #0369a1; }
+.badge-cat-5 { background-color: #d1fae5; color: #047857; }
+.badge-cat-6 { background-color: #e0e7ff; color: #4338ca; }
+.badge-cat-7 { background-color: #cffafe; color: #0e7490; }
+.badge-cat-8 { background-color: #fae8ff; color: #a21caf; }
+.badge-cat-9 { background-color: #ffedd5; color: #c2410c; }
+.badge-cat-10 { background-color: #f1f5f9; color: #334155; }
+.badge-cat-11 { background-color: #ecfccb; color: #3f6212; }
+.badge-cat-12 { background-color: #fce7f3; color: #be185d; }
 
 /* Modern Table Styling */
 .table thead th {
     font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     font-weight: 700;
     color: var(--nn-muted);
     background-color: #f8fafc !important;
@@ -322,10 +483,11 @@ body.bg-light-custom {
     padding-top: 0.9rem;
     padding-bottom: 0.9rem;
     border-color: #f1f5f9;
+    transition: background-color 0.15s ease;
 }
 
 .table-hover tbody tr:hover {
-    background-color: #f5f3ff;
+    background-color: #eef2ff;
 }
 
 /* Form Controls */
@@ -335,19 +497,23 @@ body.bg-light-custom {
     border-radius: 0.65rem;
     padding-top: 0.55rem;
     padding-bottom: 0.55rem;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
 }
 
 .form-control:focus,
 .form-select:focus {
     border-color: var(--nn-indigo);
-    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.16);
+    box-shadow: 0 0 0 0.22rem rgba(79, 70, 229, 0.18);
 }
 
-/* Notice Details Typography */
+/* Notice Details Typography (Subtle Lined Paper Feel) */
 .notice-body {
-    font-size: 1.03rem;
-    line-height: 1.75;
+    font-size: 1.04rem;
+    line-height: 1.85;
     white-space: pre-line;
+    background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(148, 163, 184, 0.22) 1px);
+    background-size: 100% 1.85em;
+    padding: 0.5rem 0.25rem;
 }
 
 /* Responsive Tweaks */
@@ -355,15 +521,18 @@ body.bg-light-custom {
     .admin-main {
         width: 100%;
     }
+    .nn-floating-note {
+        font-size: 1.6rem;
+    }
 }
 
 /* Upload Notice Loader Overlay */
 .upload-loader-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(4px);
-    z-index: 2000;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -377,4 +546,5 @@ body.bg-light-custom {
     max-width: 360px;
     width: 100%;
     border: 1px solid var(--nn-border);
+    animation: pageGlideUp 0.28s ease both;
 }
