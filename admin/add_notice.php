@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!verifyCsrfToken($csrfToken)) {
         $error = 'Invalid security token. Please try again.';
-    } elseif ($title === '' || $description === '' || !$categoryId || !$departmentId || $publishDate === '' || $expiryDate === '') {
+    } elseif ($title === '' || !$categoryId || !$departmentId || $publishDate === '' || $expiryDate === '') {
         $error = 'Please fill in all required fields.';
     } elseif ($expiryDate < $publishDate) {
         $error = 'Expiry date cannot be earlier than the publish date.';
@@ -92,7 +92,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                 <?php endif; ?>
 
-                <form method="POST" action="/noticenest/admin/add_notice.php" enctype="multipart/form-data">
+                <form method="POST" action="/noticenest/admin/add_notice.php" enctype="multipart/form-data" class="notice-upload-form" data-loading-text="Publishing Notice...">
                     <input type="hidden" name="csrf_token" value="<?php echo e(getCsrfToken()); ?>">
 
                     <div class="mb-3">
@@ -139,9 +139,9 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="mb-3">
-                        <label for="description" class="form-label fw-semibold">Notice Description <span class="text-danger">*</span></label>
+                        <label for="description" class="form-label fw-semibold">Notice Description <span class="text-muted fw-normal small">(Optional)</span></label>
                         <textarea class="form-control" id="description" name="description" rows="5"
-                                  placeholder="Write the complete notice details here..." required><?php echo e($description); ?></textarea>
+                                  placeholder="Write additional notice details here (optional)..."><?php echo e($description); ?></textarea>
                     </div>
 
                     <div class="mb-4">

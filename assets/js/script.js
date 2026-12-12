@@ -412,4 +412,22 @@ $(function () {
             $(this).toggle(text.indexOf(term) !== -1);
         });
     });
+
+    // ---------------------------------------------------------
+    // Admin Add / Edit Notice: Upload Loader Overlay
+    // ---------------------------------------------------------
+    $('.notice-upload-form').on('submit', function () {
+        const form = this;
+        if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+            return true;
+        }
+        const loadingText = $(form).data('loading-text') || 'Uploading Notice...';
+        const $submitBtn = $(form).find('button[type="submit"]');
+        $submitBtn.prop('disabled', true).html(
+            `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>${escapeHtml(loadingText)}`
+        );
+        $('#uploadLoaderTitle').text(loadingText);
+        $('#uploadLoaderOverlay').removeClass('d-none');
+        return true;
+    });
 });

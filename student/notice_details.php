@@ -76,7 +76,11 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="notice-body text-dark lh-lg mb-4">
-                    <?php echo nl2br(e($notice['description'])); ?>
+                    <?php if (trim($notice['description']) !== ''): ?>
+                        <?php echo nl2br(e($notice['description'])); ?>
+                    <?php else: ?>
+                        <span class="text-muted fst-italic">No additional description provided.</span>
+                    <?php endif; ?>
                 </div>
 
                 <?php if (!empty($notice['attachment'])): ?>
