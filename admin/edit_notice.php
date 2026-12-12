@@ -55,10 +55,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Expiry date cannot be earlier than the publish date.';
     } else {
         $newAttachment = $attachment;
+        $updatePdfData = false;
+        $newPdfBytes = null;
 
         if ($removePdf && !empty($attachment)) {
             deleteNoticePdf($attachment);
             $newAttachment = null;
+            $updatePdfData = true;
+            $newPdfBytes = null;
+        }
+
+        if (!empty($_FILES['attachment']['tmp_name']) && ($_FILES['attachment']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            $newPdfBytes = file_get_contents($_FILES['attachment']['tmp_name']);
         }
 
         $uploadResult = handlePdfUpload($_FILES['attachment'] ?? []);
@@ -70,23 +78,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     deleteNoticePdf($newAttachment);
                 }
                 $newAttachment = $uploadResult['filename'];
+                $updatePdfData = true;
             }
 
-            $updateStmt = $pdo->prepare(
-                'UPDATE notices
-                 SET title = ?, description = ?, category_id = ?, department_id = ?, attachment = ?, publish_date = ?, expiry_date = ?
-                 WHERE id = ?'
-            );
-            $updateStmt->execute([
-                $title,
-                $description,
-                $categoryId,
-                $departmentId,
-                $newAttachment,
-                $publishDate,
-                $expiryDate,
-                $noticeId
-            ]);
+            if ($updatePdfData) {
+                $updateStmt = $pdo->prepare(
+                    'UPDATE notices
+                     SET title = ?, description = ?, category_id = ?, department_id = ?, attachment = ?, attachment_data = ?, publish_date = ?, expiry_date = ?
+                     WHERE id = ?'
+                );
+                $updateStmt->bindValue(1, $title);
+                $updateStmt->bindValue(2, $description);
+                $updateStmt->bindValue(3, $categoryId, PDO::PARAM_INT);
+                $updateStmt->bindValue(4, $departmentId, PDO::PARAM_INT);
+                $updateStmt->bindValue(5, $newAttachment);
+                if ($newPdfBytes !== null && $newAttachment !== null) {
+                    $updateStmt->bindValue(6, $newPdfBytes, PDO::PARAM_LOB);
+                } else {
+                    $updateStmt->bindValue(6, null, PDO::PARAM_NULL);
+                }
+                $updateStmt->bindValue(7, $publishDate);
+                $updateStmt->bindValue(8, $expiryDate);
+                $updateStmt->bindValue(9, (int) $noticeId, PDO::PARAM_INT);
+                $updateStmt->execute();
+            } else {
+                $updateStmt = $pdo->prepare(
+                    'UPDATE notices
+                     SET title = ?, description = ?, category_id = ?, department_id = ?, attachment = ?, publish_date = ?, expiry_date = ?
+                     WHERE id = ?'
+                );
+                $updateStmt->execute([
+                    $title,
+                    $description,
+                    $categoryId,
+                    $departmentId,
+                    $newAttachment,
+                    $publishDate,
+                    $expiryDate,
+                    $noticeId
+                ]);
+            }
 
             $_SESSION['flash_success'] = 'Notice updated successfully!';
             header('Location: /noticenest/admin/manage_notices.php');

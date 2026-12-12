@@ -17,6 +17,8 @@ function initializePostgresSchemaIfNeeded(PDO $pdo): void
 {
     $exists = $pdo->query("SELECT to_regclass('public.users')")->fetchColumn();
     if ($exists !== null) {
+        // Ensure attachment_data column exists on already-initialized databases
+        $pdo->exec("ALTER TABLE notices ADD COLUMN IF NOT EXISTS attachment_data BYTEA DEFAULT NULL");
         return;
     }
 
@@ -45,6 +47,7 @@ function initializePostgresSchemaIfNeeded(PDO $pdo): void
             category_id INT NOT NULL REFERENCES categories(id) ON DELETE RESTRICT ON UPDATE CASCADE,
             department_id INT NOT NULL DEFAULT 1 REFERENCES departments(id) ON DELETE RESTRICT ON UPDATE CASCADE,
             attachment VARCHAR(255) DEFAULT NULL,
+            attachment_data BYTEA DEFAULT NULL,
             publish_date DATE NOT NULL,
             expiry_date DATE NOT NULL,
             created_by INT NOT NULL REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,

@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS `notices` (
   `category_id` INT UNSIGNED NOT NULL,
   `department_id` INT UNSIGNED NOT NULL DEFAULT 1,
   `attachment` VARCHAR(255) DEFAULT NULL,
+  `attachment_data` LONGBLOB DEFAULT NULL,
   `publish_date` DATE NOT NULL,
   `expiry_date` DATE NOT NULL,
   `created_by` INT UNSIGNED NOT NULL,

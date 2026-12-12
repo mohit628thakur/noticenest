@@ -45,24 +45,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!$deptStmt->fetch()) {
             $error = 'Selected department is invalid.';
         } else {
+            $pdfBytes = null;
+            if (!empty($_FILES['attachment']['tmp_name']) && ($_FILES['attachment']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+                $pdfBytes = file_get_contents($_FILES['attachment']['tmp_name']);
+            }
+
             $uploadResult = handlePdfUpload($_FILES['attachment'] ?? []);
             if (!$uploadResult['success']) {
                 $error = $uploadResult['error'];
             } else {
                 $stmt = $pdo->prepare(
-                    'INSERT INTO notices (title, description, category_id, department_id, attachment, publish_date, expiry_date, created_by)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+                    'INSERT INTO notices (title, description, category_id, department_id, attachment, attachment_data, publish_date, expiry_date, created_by)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
                 );
-                $stmt->execute([
-                    $title,
-                    $description,
-                    $categoryId,
-                    $departmentId,
-                    $uploadResult['filename'],
-                    $publishDate,
-                    $expiryDate,
-                    $_SESSION['user_id']
-                ]);
+                $stmt->bindValue(1, $title);
+                $stmt->bindValue(2, $description);
+                $stmt->bindValue(3, $categoryId, PDO::PARAM_INT);
+                $stmt->bindValue(4, $departmentId, PDO::PARAM_INT);
+                $stmt->bindValue(5, $uploadResult['filename']);
+                if ($pdfBytes !== null && $uploadResult['filename'] !== null) {
+                    $stmt->bindValue(6, $pdfBytes, PDO::PARAM_LOB);
+                } else {
+                    $stmt->bindValue(6, null, PDO::PARAM_NULL);
+                }
+                $stmt->bindValue(7, $publishDate);
+                $stmt->bindValue(8, $expiryDate);
+                $stmt->bindValue(9, (int) $_SESSION['user_id'], PDO::PARAM_INT);
+                $stmt->execute();
 
                 $_SESSION['flash_success'] = 'Notice published successfully!';
                 header('Location: /noticenest/admin/manage_notices.php');
