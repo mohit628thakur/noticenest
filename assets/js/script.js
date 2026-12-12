@@ -439,7 +439,7 @@ $(function () {
             `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>${escapeHtml(loadingText)}`
         );
         $('#uploadLoaderTitle').text(loadingText);
-        $('#uploadLoaderOverlay').removeClass('d-none');
+        $('#uploadLoaderOverlay').removeClass('d-none').css('display', 'flex');
 
         setTimeout(function () {
             form.dataset.loaderDone = '1';
