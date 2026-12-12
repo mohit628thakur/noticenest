@@ -25,6 +25,9 @@
         <a class="nav-link sidebar-link <?php echo $currentPage === 'students.php' ? 'active' : ''; ?>" href="/noticenest/admin/students.php">
             <i class="bi bi-people-fill me-2"></i> Student List
         </a>
+        <a class="nav-link sidebar-link <?php echo $currentPage === 'reports.php' ? 'active' : ''; ?>" href="/noticenest/admin/reports.php">
+            <i class="bi bi-file-earmark-bar-graph-fill me-2"></i> Reports
+        </a>
     </nav>
 </div>
 
