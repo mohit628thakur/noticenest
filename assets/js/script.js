@@ -62,8 +62,15 @@ $(function () {
                     : '<span class="badge bg-success-subtle text-success rounded-pill">Active</span>';
 
                 const pdfButton = notice.attachment
-                    ? `<a href="/noticenest/download.php?id=${Number(notice.id)}" class="btn btn-outline-primary btn-sm rounded-3">
-                           <i class="bi bi-file-earmark-pdf me-1"></i> PDF
+                    ? `<button type="button"
+                               class="btn btn-outline-info btn-sm rounded-3 btn-preview-pdf"
+                               data-id="${Number(notice.id)}"
+                               data-title="${escapeHtml(notice.title)}"
+                               title="Live Preview PDF">
+                           <i class="bi bi-file-earmark-text"></i> View
+                       </button>
+                       <a href="/noticenest/download.php?id=${Number(notice.id)}" class="btn btn-outline-primary btn-sm rounded-3" title="Download PDF">
+                           <i class="bi bi-download"></i>
                        </a>`
                     : '';
 
@@ -429,5 +436,29 @@ $(function () {
         $('#uploadLoaderTitle').text(loadingText);
         $('#uploadLoaderOverlay').removeClass('d-none');
         return true;
+    });
+
+    // ---------------------------------------------------------
+    // Student Dashboard: Live PDF Preview Modal
+    // ---------------------------------------------------------
+    $(document).on('click', '.btn-preview-pdf', function () {
+        const noticeId = $(this).data('id');
+        const noticeTitle = $(this).data('title') || 'PDF Preview';
+        const previewUrl = `/noticenest/download.php?id=${noticeId}&inline=1`;
+        const downloadUrl = `/noticenest/download.php?id=${noticeId}`;
+
+        $('#pdfPreviewTitle').text(noticeTitle);
+        $('#pdfPreviewFrame').attr('src', previewUrl);
+        $('#pdfPreviewNewTab').attr('href', previewUrl);
+        $('#pdfPreviewDownload').attr('href', downloadUrl);
+
+        const modalEl = document.getElementById('pdfPreviewModal');
+        if (modalEl) {
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+    });
+
+    $('#pdfPreviewModal').on('hidden.bs.modal', function () {
+        $('#pdfPreviewFrame').attr('src', '');
     });
 });

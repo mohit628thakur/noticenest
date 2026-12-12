@@ -38,8 +38,11 @@ $downloadName = preg_replace('/[^A-Za-z0-9_\-]+/', '_', $notice['title']);
 $downloadName = trim($downloadName, '_') ?: 'notice';
 $downloadName .= '.pdf';
 
+$isInline = isset($_GET['inline']) && $_GET['inline'] === '1';
+$disposition = $isInline ? 'inline' : 'attachment';
+
 header('Content-Type: application/pdf');
-header('Content-Disposition: attachment; filename="' . $downloadName . '"');
+header('Content-Disposition: ' . $disposition . '; filename="' . $downloadName . '"');
 header('Content-Length: ' . filesize($filePath));
 header('X-Content-Type-Options: nosniff');
 

@@ -84,19 +84,31 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <?php if (!empty($notice['attachment'])): ?>
-                    <div class="p-4 bg-light rounded-4 border d-flex flex-wrap justify-content-between align-items-center gap-3">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="icon-box bg-danger-subtle text-danger rounded-3">
-                                <i class="bi bi-file-earmark-pdf fs-4"></i>
+                    <div class="bg-light rounded-4 border overflow-hidden">
+                        <div class="p-3 px-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box bg-danger-subtle text-danger rounded-3">
+                                    <i class="bi bi-file-earmark-pdf fs-4"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">Official PDF Attachment</div>
+                                    <div class="small text-muted">Live preview below, or open / download the document.</div>
+                                </div>
                             </div>
-                            <div>
-                                <div class="fw-bold text-dark">Official PDF Attachment</div>
-                                <div class="small text-muted">Click the button to download the attached document.</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="/noticenest/download.php?id=<?php echo (int) $notice['id']; ?>&inline=1" target="_blank" class="btn btn-outline-secondary rounded-3 px-3">
+                                    <i class="bi bi-box-arrow-up-right me-1"></i> View Fullscreen
+                                </a>
+                                <a href="/noticenest/download.php?id=<?php echo (int) $notice['id']; ?>" class="btn btn-primary rounded-3 px-4">
+                                    <i class="bi bi-download me-2"></i>Download PDF
+                                </a>
                             </div>
                         </div>
-                        <a href="/noticenest/download.php?id=<?php echo (int) $notice['id']; ?>" class="btn btn-primary rounded-3 px-4">
-                            <i class="bi bi-download me-2"></i>Download PDF
-                        </a>
+                        <div style="height: 580px; background: #e2e8f0;">
+                            <iframe src="/noticenest/download.php?id=<?php echo (int) $notice['id']; ?>&inline=1"
+                                    title="PDF Preview"
+                                    class="w-100 h-100 border-0"></iframe>
+                        </div>
                     </div>
                 <?php endif; ?>
             </div>

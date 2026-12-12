@@ -295,8 +295,15 @@ $latestNotices = array_slice($activeNotices, 0, 3);
                                 <i class="bi bi-eye me-1"></i> View Details
                             </a>
                             <?php if (!empty($notice['attachment'])): ?>
-                                <a href="/noticenest/download.php?id=<?php echo (int) $notice['id']; ?>" class="btn btn-outline-primary btn-sm rounded-3">
-                                    <i class="bi bi-file-earmark-pdf me-1"></i> PDF
+                                <button type="button"
+                                        class="btn btn-outline-info btn-sm rounded-3 btn-preview-pdf"
+                                        data-id="<?php echo (int) $notice['id']; ?>"
+                                        data-title="<?php echo e($notice['title']); ?>"
+                                        title="Live Preview PDF">
+                                    <i class="bi bi-file-earmark-text"></i> View
+                                </button>
+                                <a href="/noticenest/download.php?id=<?php echo (int) $notice['id']; ?>" class="btn btn-outline-primary btn-sm rounded-3" title="Download PDF">
+                                    <i class="bi bi-download"></i>
                                 </a>
                             <?php endif; ?>
                         </div>
@@ -305,6 +312,32 @@ $latestNotices = array_slice($activeNotices, 0, 3);
             </div>
         <?php endforeach; ?>
     <?php endif; ?>
+</div>
+
+<!-- Live PDF Preview Modal -->
+<div class="modal fade" id="pdfPreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
+            <div class="modal-header bg-light border-bottom py-2 px-4">
+                <h6 class="modal-title fw-bold mb-0">
+                    <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                    <span id="pdfPreviewTitle">PDF Preview</span>
+                </h6>
+                <div class="d-flex align-items-center gap-2 ms-auto me-2">
+                    <a href="#" id="pdfPreviewNewTab" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Open in New Tab
+                    </a>
+                    <a href="#" id="pdfPreviewDownload" class="btn btn-primary btn-sm">
+                        <i class="bi bi-download me-1"></i> Download
+                    </a>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0" style="height: 75vh; background: #f1f5f9;">
+                <iframe id="pdfPreviewFrame" src="" title="PDF Live Preview" class="w-100 h-100 border-0"></iframe>
+            </div>
+        </div>
+    </div>
 </div>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
