@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             <div class="input-group">
                                                 <span class="input-group-text bg-light"><i class="bi bi-person text-primary"></i></span>
                                                 <input type="text" class="form-control" id="name" name="name"
-                                                       value="<?php echo e($name); ?>" placeholder="John Doe" required>
+                                                       value="<?php echo e($name); ?>" placeholder="Enter your name" required>
                                             </div>
                                         </div>
 
